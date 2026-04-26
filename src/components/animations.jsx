@@ -31,9 +31,10 @@ export function FadeUp({ children, delay = 0, className = '' }) {
       variants={fadeUp}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: '-60px' }}
+      viewport={{ once: true, amount: 0.2 }}
       custom={delay}
       className={className}
+      style={{ willChange: 'opacity, transform' }}
     >
       {children}
     </motion.div>
@@ -46,7 +47,7 @@ export function StaggerContainer({ children, className = '' }) {
       variants={staggerContainer}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: '-60px' }}
+      viewport={{ once: true, amount: 0.1 }}
       className={className}
     >
       {children}
@@ -56,7 +57,7 @@ export function StaggerContainer({ children, className = '' }) {
 
 export function FadeUpItem({ children, className = '' }) {
   return (
-    <motion.div variants={fadeUp} className={className}>
+    <motion.div variants={fadeUp} className={className} style={{ willChange: 'opacity, transform' }}>
       {children}
     </motion.div>
   )

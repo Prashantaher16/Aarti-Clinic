@@ -35,6 +35,7 @@ function HeroSection() {
               top: `${15 + i * 14}%`,
               left: `${5 + i * 15}%`,
               fontSize: '24px',
+              willChange: 'transform'
             }}
             animate={{ y: [0, -10, 0], rotate: [0, 10, 0] }}
             transition={{ duration: 4 + i, repeat: Infinity, ease: 'easeInOut', delay: i * 0.5 }}
@@ -131,8 +132,8 @@ function HeroSection() {
             transition={{ duration: 0.8, delay: 0.4 }}
           >
             {/* Decorative rings */}
-            <div className="absolute w-80 h-80 lg:w-96 lg:h-96 rounded-full border-2 border-accent/20 animate-spin-slow" />
-            <div className="absolute w-64 h-64 lg:w-80 lg:h-80 rounded-full border border-primary/15 animate-spin-slow" style={{ animationDirection: 'reverse' }} />
+            <div className="absolute w-80 h-80 lg:w-96 lg:h-96 rounded-full border-2 border-accent/20 animate-spin-slow will-change-transform" />
+            <div className="absolute w-64 h-64 lg:w-80 lg:h-80 rounded-full border border-primary/15 animate-spin-slow will-change-transform" style={{ animationDirection: 'reverse' }} />
 
             <motion.div
               className="relative z-10 bg-surface rounded-3xl shadow-2xl overflow-hidden border-4 border-accent/30"

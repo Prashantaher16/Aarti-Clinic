@@ -1,31 +1,22 @@
-import { useEffect, useRef, useState } from 'react'
-import { useInView } from 'framer-motion'
+import { useEffect, useRef } from 'react'
+import { useInView, useMotionValue, useTransform, motion, animate } from 'framer-motion'
 
-export default function AnimatedCounter({ target, suffix = '', duration = 2000 }) {
+export default function AnimatedCounter({ target, suffix = '', duration = 2 }) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-50px' })
-  const [count, setCount] = useState(0)
+  
+  const count = useMotionValue(0)
+  const rounded = useTransform(count, (latest) => Math.round(latest))
 
   useEffect(() => {
-    if (!isInView) return
-    let start = 0
-    const end = parseInt(target)
-    const step = end / (duration / 16)
-    const timer = setInterval(() => {
-      start += step
-      if (start >= end) {
-        setCount(end)
-        clearInterval(timer)
-      } else {
-        setCount(Math.floor(start))
-      }
-    }, 16)
-    return () => clearInterval(timer)
-  }, [isInView, target, duration])
+    if (isInView) {
+      animate(count, parseInt(target), { duration: duration, ease: "easeOut" })
+    }
+  }, [isInView, target, duration, count])
 
   return (
     <span ref={ref}>
-      {count}{suffix}
+      <motion.span>{rounded}</motion.span>{suffix}
     </span>
   )
 }
